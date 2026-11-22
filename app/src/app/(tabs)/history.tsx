@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { AppText, Card, ProgressBar, Screen } from '@/components/ui';
+import { CropIcon } from '@/components/crop-icon';
 import { Spacing } from '@/constants/theme';
 import { useApp } from '@/context/app-context';
 import { useTheme } from '@/hooks/use-theme';
@@ -77,9 +78,8 @@ export default function HistoryScreen() {
               const { emoji, name } = displayName(entry, locale);
               return (
                 <View key={entry.item_id} style={styles.row}>
-                  <AppText style={styles.flex}>
-                    {emoji} {name}
-                  </AppText>
+                  <CropIcon itemId={entry.item_id} fallbackEmoji={emoji} size={18} />
+                  <AppText style={styles.flex}>{name}</AppText>
                   <AppText variant="caption">{n}×</AppText>
                 </View>
               );

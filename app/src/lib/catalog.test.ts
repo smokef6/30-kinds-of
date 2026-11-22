@@ -5,6 +5,38 @@ describe('catalog', () => {
     expect(new Set(CATALOG.map((item) => item.id)).size).toBe(CATALOG.length);
   });
 
+  it('includes parsley', () => {
+    expect(itemIdForCustomName('Petersilie')).toBe('parsley');
+    expect(itemIdForCustomName('Gartenpetersilie')).toBe('parsley');
+  });
+
+  it('consolidates varieties under their main catalog items', () => {
+    expect(itemIdForCustomName('Hokkaido-Kürbis')).toBe('pumpkin');
+    expect(itemIdForCustomName('Butternut-Kürbis')).toBe('pumpkin');
+    expect(itemIdForCustomName('Sauerkirsche')).toBe('cherry');
+    expect(itemIdForCustomName('Nektarine')).toBe('peach');
+    expect(itemIdForCustomName('Kirschtomate')).toBe('tomato');
+    expect(itemIdForCustomName('Rote Zwiebel')).toBe('onion');
+  });
+
+  it('excludes removed catalog items', () => {
+    const removedIds = [
+      'acai',
+      'elderberry',
+      'plantain',
+      'mangosteen',
+      'raisin',
+      'rambutan',
+      'tamarind',
+      'yuzu',
+      'enoki',
+      'pickle',
+      'microgreens',
+    ];
+
+    expect(CATALOG.map((item) => item.id)).not.toEqual(expect.arrayContaining(removedIds));
+  });
+
   it('maps custom names matching a catalog item to that item', () => {
     expect(itemIdForCustomName('  Süßkartoffel ')).toBe('sweetpotato');
     expect(itemIdForCustomName('apple')).toBe('apple');

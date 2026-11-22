@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Modal, Pressable, StyleSheet, View, type ScrollViewInstance } from 'react-native';
 
 import { ProgressRing } from '@/components/progress-ring';
+import { CropIcon } from '@/components/crop-icon';
 import { AppText, Button, Card, Input, Screen, Segmented } from '@/components/ui';
 import { Radius, Spacing } from '@/constants/theme';
 import { useApp } from '@/context/app-context';
@@ -125,9 +126,10 @@ export default function WeekScreen() {
                   onPress={() => toggleItem(entry)}
                   accessibilityLabel={`${name} ✕`}
                   style={[styles.chip, { backgroundColor: soft }]}>
-                  <AppText>
-                    {emoji} {name} ✕
-                  </AppText>
+                  <View style={styles.chipContent}>
+                    <CropIcon itemId={entry.item_id} fallbackEmoji={emoji} size={18} />
+                    <AppText>{name} ✕</AppText>
+                  </View>
                 </Pressable>
               );
             })}
@@ -178,7 +180,7 @@ export default function WeekScreen() {
                   opacity: pressed ? 0.7 : 1,
                 },
               ]}>
-              <AppText style={styles.tileEmoji}>{item.emoji}</AppText>
+              <CropIcon itemId={item.id} fallbackEmoji={item.emoji} size={30} />
               <AppText variant="caption" color={theme.text} numberOfLines={2} style={styles.textCenter}>
                 {item[locale]}
               </AppText>
@@ -211,6 +213,7 @@ const styles = StyleSheet.create({
   section: { gap: Spacing.sm },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
   chip: { paddingHorizontal: Spacing.md, paddingVertical: 6, borderRadius: Radius.pill },
+  chipContent: { flexDirection: 'row', alignItems: 'center', gap: Spacing.xs },
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.sm },
   tile: {
     width: '31.5%',
@@ -222,7 +225,6 @@ const styles = StyleSheet.create({
     padding: Spacing.xs,
     gap: 2,
   },
-  tileEmoji: { fontSize: 30 },
   check: { position: 'absolute', top: 4, right: 8, fontWeight: '800', fontSize: 16 },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', padding: Spacing.xl },
   celebration: { alignItems: 'stretch' },

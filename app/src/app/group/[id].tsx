@@ -4,6 +4,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { ActivityIndicator, Alert, Pressable, Share, StyleSheet, View } from 'react-native';
 
 import { AppText, Button, Card, ProgressBar, Screen } from '@/components/ui';
+import { CropIcon } from '@/components/crop-icon';
 import { Radius, Spacing } from '@/constants/theme';
 import { useApp } from '@/context/app-context';
 import { useTheme } from '@/hooks/use-theme';
@@ -196,9 +197,13 @@ export default function GroupScreen() {
                     return (
                       <View
                         key={entry.item_id}
-                        style={[styles.chip, { backgroundColor: entry.category === 'fruit' ? theme.fruitSoft : theme.vegetableSoft }]}>
+                        style={[
+                          styles.chip,
+                          { backgroundColor: entry.category === 'fruit' ? theme.fruitSoft : theme.vegetableSoft },
+                        ]}>
+                        <CropIcon itemId={entry.item_id} fallbackEmoji={emoji} size={16} />
                         <AppText variant="caption" color={theme.text}>
-                          {emoji} {name}
+                          {name}
                         </AppText>
                       </View>
                     );
@@ -228,5 +233,12 @@ const styles = StyleSheet.create({
   winnerEmoji: { fontSize: 36 },
   rank: { fontSize: 26, width: 40, textAlign: 'center' },
   wrap: { flexDirection: 'row', flexWrap: 'wrap', gap: Spacing.xs },
-  chip: { paddingHorizontal: Spacing.sm, paddingVertical: 4, borderRadius: Radius.pill },
+  chip: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: Spacing.xs,
+    paddingHorizontal: Spacing.sm,
+    paddingVertical: 4,
+    borderRadius: Radius.pill,
+  },
 });

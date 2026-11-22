@@ -54,6 +54,8 @@ const wrap = async (ui: React.ReactElement) => await render(<I18nProvider>{ui}</
 test('week screen renders and toggles', async () => {
   await wrap(<WeekScreen />);
   expect(screen.getByText('2')).toBeTruthy();
+  expect(screen.getAllByTestId('crop-icon-apple')).toHaveLength(2);
+  expect(screen.getByText('🍌')).toBeTruthy();
   expect(screen.getByText(/Mispel X/)).toBeTruthy();
   await fireEvent.press(screen.getByText('Banane'));
   expect(mockToggle).toHaveBeenCalledWith({ item_id: 'banana', item_name: null, category: 'fruit' });
