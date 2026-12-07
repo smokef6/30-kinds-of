@@ -1,4 +1,4 @@
-import { CATALOG, itemIdForCustomName, searchCatalog } from './catalog';
+import { CATALOG, getCatalogItem, itemIdForCustomName, searchCatalog } from './catalog';
 
 describe('catalog', () => {
   it('has unique ids', () => {
@@ -8,6 +8,60 @@ describe('catalog', () => {
   it('includes parsley', () => {
     expect(itemIdForCustomName('Petersilie')).toBe('parsley');
     expect(itemIdForCustomName('Gartenpetersilie')).toBe('parsley');
+  });
+
+  it('merges red and black currants under one item', () => {
+    expect(CATALOG.filter((item) => item.de === 'Johannisbeere')).toHaveLength(1);
+    expect(itemIdForCustomName('Rote Johannisbeere')).toBe('redcurrant');
+    expect(itemIdForCustomName('Schwarze Johannisbeere')).toBe('redcurrant');
+    expect(itemIdForCustomName('Blackcurrant')).toBe('redcurrant');
+    expect(getCatalogItem('blackcurrant')?.id).toBe('redcurrant');
+  });
+
+  it('groups mushroom varieties into one catalog item', () => {
+    expect(CATALOG.filter((item) => item.category === 'vegetable' && item.de === 'Pilze')).toHaveLength(1);
+    expect(itemIdForCustomName('Champignon')).toBe('mushrooms');
+    expect(itemIdForCustomName('Eierschwammerl')).toBe('mushrooms');
+    expect(itemIdForCustomName('Enoki')).toBe('mushrooms');
+    expect(getCatalogItem('shiitake')?.id).toBe('mushrooms');
+    expect(searchCatalog('Mushroom').map((item) => item.id)).toEqual(['mushrooms']);
+  });
+
+  it('removes requested fruit and vegetable items', () => {
+    const removedIds = [
+      'kumquat',
+      'goji',
+      'cranberry',
+      'seabuckthorn',
+      'turmeric',
+      'yam',
+      'palmhearts',
+      'nettle',
+      'dandelion',
+      'cassava',
+      'sauerkraut',
+    ];
+
+    expect(CATALOG.map((item) => item.id)).not.toEqual(expect.arrayContaining(removedIds));
+  });
+
+  it('adds Romanesco as a separate catalog item', () => {
+    expect(itemIdForCustomName('Romanesco')).toBe('romanesco');
+    expect(searchCatalog('Romanesco').map((item) => item.id)).toEqual(['romanesco']);
+  });
+
+  it('uses a general algae label while keeping varieties searchable', () => {
+    expect(getCatalogItem('seaweed')?.de).toBe('Algen');
+    expect(getCatalogItem('seaweed')?.en).toBe('Seaweed');
+    expect(itemIdForCustomName('Nori')).toBe('seaweed');
+    expect(itemIdForCustomName('Wakame')).toBe('seaweed');
+  });
+
+  it('removes requested fruit and displays dragon fruit by its main name', () => {
+    expect(CATALOG.map((item) => item.id)).not.toEqual(
+      expect.arrayContaining(['cactuspear', 'guava', 'medlar', 'loquat', 'jackfruit']),
+    );
+    expect(getCatalogItem('dragonfruit')?.de).toBe('Drachenfrucht');
   });
 
   it('consolidates varieties under their main catalog items', () => {
