@@ -72,6 +72,7 @@ export const CROP_ICONS: Record<string, number> = {
   parsnip: require('../../assets/crop-icons/parsnip.svg'),
   turnip: require('../../assets/crop-icons/turnip.svg'),
   salsify: require('../../assets/crop-icons/salsify.svg'),
+  jerusalemartichoke: require('../../assets/crop-icons/jerusalem-artichoke.png'),
   artichoke: require('../../assets/crop-icons/atrichoke.svg'),
   corn: require('../../assets/crop-icons/corn.svg'),
   peas: require('../../assets/crop-icons/snap-pea.svg'),

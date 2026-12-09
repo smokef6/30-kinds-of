@@ -57,6 +57,17 @@ describe('catalog', () => {
     expect(itemIdForCustomName('Wakame')).toBe('seaweed');
   });
 
+  it('uses short display names while retaining the other names as search aliases', () => {
+    expect(getCatalogItem('mandarin')?.de).toBe('Mandarine');
+    expect(getCatalogItem('passionfruit')?.de).toBe('Maracuja');
+    expect(getCatalogItem('plum')?.de).toBe('Pflaume');
+    expect(getCatalogItem('starfruit')?.de).toBe('Sternfrucht');
+    expect(itemIdForCustomName('Clementine')).toBe('mandarin');
+    expect(itemIdForCustomName('Passionsfrucht')).toBe('passionfruit');
+    expect(itemIdForCustomName('Zwetschge')).toBe('plum');
+    expect(itemIdForCustomName('Karambole')).toBe('starfruit');
+  });
+
   it('removes requested fruit and displays dragon fruit by its main name', () => {
     expect(CATALOG.map((item) => item.id)).not.toEqual(
       expect.arrayContaining(['cactuspear', 'guava', 'medlar', 'loquat', 'jackfruit']),

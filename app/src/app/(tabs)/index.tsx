@@ -180,10 +180,18 @@ export default function WeekScreen() {
                   opacity: pressed ? 0.7 : 1,
                 },
               ]}>
-              <CropIcon itemId={item.id} fallbackEmoji={item.emoji} size={30} />
-              <AppText variant="caption" color={theme.text} numberOfLines={2} style={styles.textCenter}>
-                {item[locale]}
-              </AppText>
+              <View style={styles.tileIcon}>
+                <CropIcon itemId={item.id} fallbackEmoji={item.emoji} size={30} />
+              </View>
+              <View style={styles.tileLabel}>
+                <AppText
+                  variant="caption"
+                  color={theme.text}
+                  numberOfLines={2}
+                  style={[styles.textCenter, styles.tileLabelText]}>
+                  {item[locale]}
+                </AppText>
+              </View>
               {selected && <AppText style={[styles.check, { color: accent }]}>✓</AppText>}
             </Pressable>
           );
@@ -221,10 +229,13 @@ const styles = StyleSheet.create({
     borderWidth: 2,
     borderRadius: Radius.md,
     alignItems: 'center',
-    justifyContent: 'center',
+    justifyContent: 'space-between',
     padding: Spacing.xs,
     gap: 2,
   },
+  tileIcon: { flex: 1, width: '100%', alignItems: 'center', justifyContent: 'center' },
+  tileLabel: { width: '100%', height: 32, justifyContent: 'flex-end' },
+  tileLabelText: { lineHeight: 16 },
   check: { position: 'absolute', top: 4, right: 8, fontWeight: '800', fontSize: 16 },
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'center', padding: Spacing.xl },
   celebration: { alignItems: 'stretch' },
