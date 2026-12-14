@@ -10,6 +10,27 @@ describe('catalog', () => {
     expect(itemIdForCustomName('Gartenpetersilie')).toBe('parsley');
   });
 
+  it('includes coriander as a vegetable and maps its synonyms', () => {
+    expect(getCatalogItem('coriander')).toMatchObject({
+      category: 'vegetable',
+      de: 'Koriander',
+      en: 'Coriander',
+    });
+    expect(itemIdForCustomName('Cilantro')).toBe('coriander');
+    expect(itemIdForCustomName('Koriandergrün')).toBe('coriander');
+  });
+
+  it('includes chicory as a separate vegetable and maps its alternate spelling', () => {
+    expect(getCatalogItem('chicory')).toMatchObject({
+      category: 'vegetable',
+      de: 'Chicorée',
+      en: 'Chicory',
+    });
+    expect(itemIdForCustomName('Chicoree')).toBe('chicory');
+    expect(itemIdForCustomName('Witloof')).toBe('chicory');
+    expect(searchCatalog('Chicorée').map((item) => item.id)).toEqual(['chicory']);
+  });
+
   it('merges red and black currants under one item', () => {
     expect(CATALOG.filter((item) => item.de === 'Johannisbeere')).toHaveLength(1);
     expect(itemIdForCustomName('Rote Johannisbeere')).toBe('redcurrant');
